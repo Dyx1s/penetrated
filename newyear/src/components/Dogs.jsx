@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { DOGS } from "../data.js";
-import DogArt from "./DogArt.jsx";
+import CartoonDog from "./CartoonDog.jsx";
 
 function clamp(value, min, max) {
   return Math.min(max, Math.max(min, value));
@@ -257,7 +257,7 @@ export default function Dogs({ mood, burst }) {
           }}
           onClick={(event) => pet(index, event)}
         >
-          <DogArt kind={dog.kind} />
+          <CartoonDog index={index} />
         </button>
       ))}
       {hearts.map((heart) => (

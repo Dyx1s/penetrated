@@ -615,23 +615,41 @@ footer p:first-child {
   transform-origin: center bottom;
 }
 
-.dog svg {
+.dog svg,
+.cartoon-dog {
   display: block;
   width: 100%;
   height: auto;
   overflow: visible;
 }
 
+.cartoon-dog .dog-leg,
 .dog-leg {
+  transform-box: fill-box;
   transform-origin: center top;
   animation: step 0.36s ease-in-out infinite alternate;
 }
 
+.cartoon-dog .front-leg,
+.cartoon-dog .near-front-leg,
 .dog-leg.right { animation-delay: 0.18s; }
 
+.cartoon-dog .dog-tail,
 .dog-tail {
+  transform-box: fill-box;
   transform-origin: right center;
   animation: wag 0.5s ease-in-out infinite alternate;
+}
+
+.cartoon-dog .dog-head {
+  transform-box: fill-box;
+  transform-origin: 30% 80%;
+  animation: nod 1.6s ease-in-out infinite alternate;
+}
+
+.dog:hover .cartoon-dog .dog-tail,
+.dog:focus-visible .cartoon-dog .dog-tail {
+  animation-duration: 0.22s;
 }
 
 .mood-celebrate .dog { animation: happy 0.45s ease-in-out infinite alternate; }
@@ -645,6 +663,11 @@ footer p:first-child {
 @keyframes wag {
   from { transform: rotate(-8deg); }
   to { transform: rotate(12deg); }
+}
+
+@keyframes nod {
+  from { transform: rotate(-3deg); }
+  to { transform: rotate(4deg); }
 }
 
 @keyframes happy {
@@ -667,14 +690,14 @@ footer p:first-child {
 
 @media (prefers-reduced-motion: reduce) {
   .greeting, .gift-stage, .opened-gift, footer,
-  .night-lights, .door.openable .present, .dog-leg, .dog-tail, .mood-celebrate .dog {
+  .night-lights, .door.openable .present, .dog-leg, .dog-tail, .dog-head, .mood-celebrate .dog {
     animation: none;
   }
 }
 
 @media (max-width: 860px) {
   .calendar { grid-template-columns: 1fr 1fr; gap: 22px 12px; }
-  .dog { width: 58px !important; }
+  .dog { width: 74px !important; }
   .present, .door { min-height: 200px; }
   .present { height: 200px; }
   .stage-wrap { padding: 96px 0 0; }
