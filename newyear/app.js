@@ -229,8 +229,8 @@
         }
         ctx.beginPath();
         ctx.fillStyle = `rgba(255,255,255,${flake.a})`;
-        ctx.shadowColor = "rgba(255,255,255,0.65)";
-        ctx.shadowBlur = 6;
+        ctx.shadowColor = "rgba(74, 42, 40, 0.38)";
+        ctx.shadowBlur = 5;
         ctx.arc(flake.x * canvas.width, flake.y * canvas.height, flake.r, 0, Math.PI * 2);
         ctx.fill();
         ctx.shadowBlur = 0;
