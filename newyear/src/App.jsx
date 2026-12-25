@@ -1,0 +1,102 @@
+import { useEffect, useMemo, useState } from "react";
+import { DAYS } from "./data.js";
+import {
+  dayState,
+  effectiveToday,
+  readOpened,
+  saveOpened,
+  todayNoteText,
+} from "./calendar.js";
+import Dogs from "./components/Dogs.jsx";
+import GiftDoor from "./components/GiftDoor.jsx";
+import OpenedGift from "./components/OpenedGift.jsx";
+import Snow from "./components/Snow.jsx";
+import Trees from "./components/Trees.jsx";
+
+export default function App() {
+  const today = useMemo(() => effectiveToday(), []);
+  const [opened, setOpened] = useState(() => readOpened());
+  const [note, setNote] = useState(() => todayNoteText(today));
+  const [activeDay, setActiveDay] = useState(null);
+  const [mood, setMood] = useState("wander");
+  const [burst, setBurst] = useState(0);
+
+  useEffect(() => {
+    if (mood === "wander") return undefined;
+    const timer = window.setTimeout(() => setMood("wander"), 2800);
+    return () => window.clearTimeout(timer);
+  }, [mood, burst]);
+
+  useEffect(() => {
+    if (!activeDay) return undefined;
+    const node = document.getElementById("opened-gift");
+    node?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    return undefined;
+  }, [activeDay]);
+
+  function openDoor(day, state) {
+    if (state === "locked") {
+      setNote(`${day.label} ещё впереди. Потерпи чуть-чуть, любимая.`);
+      setMood("sulk");
+      setBurst((value) => value + 1);
+      return;
+    }
+    const next = new Set(opened);
+    next.add(day.date);
+    saveOpened(next);
+    setOpened(next);
+    setActiveDay(day);
+    setMood("celebrate");
+    setBurst((value) => value + 1);
+  }
+
+  return (
+    <>
+      <Snow />
+      <div className="night-lights" aria-hidden="true" />
+
+      <main className="scene">
+        <header className="greeting">
+          <p className="eyebrow">Новогодний календарь</p>
+          <h1>
+            Дашуля,
+            <br />
+            зайка моя
+          </h1>
+          <p className="lead">С 26 по 31 декабря каждый вечер открывается одна дверца. Внутри загадка и пожелание.</p>
+          <p className="today-note" id="todayNote">
+            {note}
+          </p>
+        </header>
+
+        <div className="stage-wrap">
+          <Trees />
+          <section className="gift-stage" aria-label="Шесть новогодних подарков">
+            <Dogs mood={mood} burst={burst} />
+            <div className="calendar-head">
+              <h2>Шесть дверец</h2>
+              <p>Ту, что уже пришла, можно открыть снова.</p>
+            </div>
+            <div className="calendar" id="calendar" role="list">
+              {DAYS.map((day) => (
+                <GiftDoor
+                  key={day.date}
+                  day={day}
+                  state={dayState(day, today, opened)}
+                  onOpen={openDoor}
+                />
+              ))}
+            </div>
+          </section>
+        </div>
+
+        {activeDay ? <OpenedGift day={activeDay} onClose={() => setActiveDay(null)} /> : null}
+
+        <footer>
+          <p>С любовью, Илья</p>
+          <p className="footer-soft">Для Дашули. Навсегда и ещё немножко после Нового года.</p>
+        </footer>
+      </main>
+    </>
+  );
+}
