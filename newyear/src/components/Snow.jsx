@@ -31,7 +31,7 @@ export default function Snow() {
         }
         ctx.beginPath();
         ctx.fillStyle = `rgba(255,255,255,${flake.a})`;
-        ctx.shadowColor = "rgba(74, 42, 40, 0.38)";
+        ctx.shadowColor = "rgba(255, 230, 160, 0.35)";
         ctx.shadowBlur = 5;
         ctx.arc(flake.x * canvas.width, flake.y * canvas.height, flake.r, 0, Math.PI * 2);
         ctx.fill();

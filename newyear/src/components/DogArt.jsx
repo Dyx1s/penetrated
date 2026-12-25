@@ -126,7 +126,7 @@ export function Spaniel() {
       <Eye cx={78} cy={32} />
       <ellipse cx="82" cy="39" rx="3.5" ry="2.6" fill="#241c18" />
       <path d="M77 44c2.2 2 6.2 2 8.4 0" fill="none" stroke="#5c3a30" strokeWidth="1.2" strokeLinecap="round" />
-      <rect x="62" y="47" width="18" height="4.2" rx="2" fill="#6e1a2b" />
+      <rect x="62" y="47" width="18" height="4.2" rx="2" fill="#c8962e" />
       <circle cx="71" cy="52.5" r="2.3" fill="#d4b06a" />
       <ellipse className="dog-leg left" cx="34" cy="68" rx="6" ry="7" fill="#f6efe8" />
       <ellipse className="dog-leg right" cx="56" cy="68" rx="6" ry="7" fill="#f0e6dc" />

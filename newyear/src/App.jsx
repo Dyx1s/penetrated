@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { DAYS, GALLERY } from "./data.js";
+import { DAYS } from "./data.js";
 import {
   dayState,
   effectiveToday,
@@ -9,7 +9,7 @@ import {
 } from "./calendar.js";
 import Dogs from "./components/Dogs.jsx";
 import GiftDoor from "./components/GiftDoor.jsx";
-import GiftModal from "./components/GiftModal.jsx";
+import OpenedGift from "./components/OpenedGift.jsx";
 import Snow from "./components/Snow.jsx";
 
 export default function App() {
@@ -19,13 +19,19 @@ export default function App() {
   const [activeDay, setActiveDay] = useState(null);
   const [mood, setMood] = useState("wander");
   const [burst, setBurst] = useState(0);
-  const [lightbox, setLightbox] = useState(null);
 
   useEffect(() => {
     if (mood === "wander") return undefined;
     const timer = window.setTimeout(() => setMood("wander"), 2800);
     return () => window.clearTimeout(timer);
   }, [mood, burst]);
+
+  useEffect(() => {
+    if (!activeDay) return undefined;
+    const node = document.getElementById("opened-gift");
+    node?.scrollIntoView({ behavior: "smooth", block: "start" });
+    return undefined;
+  }, [activeDay]);
 
   function openDoor(day, state) {
     if (state === "locked") {
@@ -43,20 +49,13 @@ export default function App() {
     setBurst((value) => value + 1);
   }
 
-  function closeModal() {
-    setActiveDay(null);
-  }
-
   return (
     <>
       <Snow />
-      <Dogs mood={mood} burst={burst} />
+      <div className="night-lights" aria-hidden="true" />
 
-      <header className="hero">
-        <div className="hero-photo">
-          <img src="assets/photos/tree-night.jpg" alt="Мы у новогодней ёлки" />
-        </div>
-        <div className="hero-copy">
+      <main className="scene">
+        <header className="greeting">
           <p className="eyebrow">Адвент только для тебя</p>
           <h1>
             Дашуля,
@@ -67,44 +66,27 @@ export default function App() {
             С 26 по 31 декабря каждый вечер будет открываться одна дверца. Внутри — загадка,
             пожелание и чуть-чуть моей любви. Сами подарки я спрятал, а где их искать, скажу тебе сам.
           </p>
-          <p className="hero-note" id="todayNote">
+          <p>
+            Любимая, этот календарь я собрал не ради коробочек. Мне хотелось, чтобы у тебя была
+            маленькая причина улыбнуться шесть вечеров подряд — даже если за окном обычный
+            декабрь, а в голове список дел.
+          </p>
+          <p>
+            Ты у меня и нежная, и смешная, и очень домашняя. Особенно когда рядом рыжий сторож,
+            красные зонтики или просто гирлянда над плечом. Я это всё помню. И очень тебя люблю.
+          </p>
+          <p className="joke">
+            Если вдруг покажется, что я слишком старался, знай: календарь тоже волнуется. Он
+            впервые выступает перед такой красивой зрительницей.
+          </p>
+          <p className="today-note" id="todayNote">
             {note}
           </p>
-        </div>
-      </header>
+        </header>
 
-      <main>
-        <section className="welcome" id="welcome">
-          <div className="welcome-grid">
-            <figure className="polaroid">
-              <img src="assets/photos/closeup.jpg" alt="Дашуля крупным планом" />
-              <figcaption>самая любимая</figcaption>
-            </figure>
-            <div>
-              <h2>Письмо накануне</h2>
-              <p>
-                Любимая, этот календарь я собрал не ради коробочек. Мне хотелось, чтобы у тебя была
-                маленькая причина улыбнуться шесть вечеров подряд — даже если за окном обычный
-                декабрь, а в голове список дел.
-              </p>
-              <p>
-                Ты у меня и нежная, и смешная, и очень домашняя. Особенно когда рядом рыжий сторож,
-                красные зонтики или просто гирлянда над плечом. Я это всё помню. И очень тебя люблю.
-              </p>
-              <p className="joke">
-                Если вдруг покажется, что я слишком старался, знай: календарь тоже волнуется. Он
-                впервые выступает перед такой красивой зрительницей.
-              </p>
-            </div>
-            <figure className="polaroid">
-              <img src="assets/photos/portrait-sunglasses.jpg" alt="Дашуля в чёрном топе, очки на голове" />
-              <figcaption>и точка</figcaption>
-            </figure>
-          </div>
-        </section>
-
-        <section className="calendar-wrap">
-          <div className="section-head">
+        <section className="gift-stage" aria-label="Шесть новогодних подарков">
+          <Dogs mood={mood} burst={burst} />
+          <div className="calendar-head">
             <h2>Шесть дверец</h2>
             <p>Закрытую дверцу рано открывать. Ту, что уже пришла, можно открывать снова — загадка никуда не денется.</p>
           </div>
@@ -120,42 +102,13 @@ export default function App() {
           </div>
         </section>
 
-        <section className="memories">
-          <div className="section-head">
-            <h2>Наши кадры</h2>
-            <p>Пока дверцы ждут своего часа, можно просто полистать нас.</p>
-          </div>
-          <div className="gallery">
-            {GALLERY.map((shot) => (
-              <figure className={`shot ${shot.kind || ""}`} key={shot.src}>
-                <button type="button" className="shot-button" onClick={() => setLightbox(shot)}>
-                  <img src={shot.src} alt={shot.alt} />
-                </button>
-                <figcaption>{shot.caption}</figcaption>
-              </figure>
-            ))}
-          </div>
-        </section>
+        {activeDay ? <OpenedGift day={activeDay} onClose={() => setActiveDay(null)} /> : null}
+
+        <footer>
+          <p>С любовью, Илья</p>
+          <p className="footer-soft">Для Дашули. Навсегда и ещё немножко после Нового года.</p>
+        </footer>
       </main>
-
-      <footer>
-        <p>С любовью, Илья</p>
-        <p className="footer-soft">Для Дашули. Навсегда и ещё немножко после Нового года.</p>
-      </footer>
-
-      {activeDay ? <GiftModal day={activeDay} onClose={closeModal} /> : null}
-
-      {lightbox ? (
-        <div className="overlay lightbox" onClick={() => setLightbox(null)}>
-          <figure className="lightbox-card" onClick={(event) => event.stopPropagation()}>
-            <img src={lightbox.src} alt={lightbox.alt} />
-            <figcaption>{lightbox.caption}</figcaption>
-            <button className="close" type="button" aria-label="Закрыть" onClick={() => setLightbox(null)}>
-              ×
-            </button>
-          </figure>
-        </div>
-      ) : null}
     </>
   );
 }
