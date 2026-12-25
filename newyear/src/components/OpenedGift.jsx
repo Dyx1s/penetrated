@@ -8,7 +8,7 @@ export default function OpenedGift({ day, onClose }) {
     const timer = window.setTimeout(() => {
       setStage("open");
       window.requestAnimationFrame(() => {
-        document.querySelector(".gift-photos img")?.scrollIntoView({ behavior: "smooth", block: "center" });
+        document.querySelector(".gift-photo")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
       });
     }, 900);
     return () => window.clearTimeout(timer);
@@ -32,11 +32,9 @@ export default function OpenedGift({ day, onClose }) {
         <div className="opened-body">
           <p className="opened-date">{day.label}</p>
           <h2 id="openedTitle">{day.title}</h2>
-          <div className="gift-photos">
-            {day.photos.map((photo) => (
-              <img key={photo.src} src={photo.src} alt={photo.alt} />
-            ))}
-          </div>
+          <figure className="gift-photo">
+            <img src={day.photo.src} alt={day.photo.alt} />
+          </figure>
           <p className="opened-note">{day.note}</p>
           <blockquote className="opened-riddle">{day.riddle}</blockquote>
           <p className="opened-wish">{day.wish}</p>

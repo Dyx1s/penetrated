@@ -11,6 +11,7 @@ import Dogs from "./components/Dogs.jsx";
 import GiftDoor from "./components/GiftDoor.jsx";
 import OpenedGift from "./components/OpenedGift.jsx";
 import Snow from "./components/Snow.jsx";
+import Trees from "./components/Trees.jsx";
 
 export default function App() {
   const today = useMemo(() => effectiveToday(), []);
@@ -56,51 +57,38 @@ export default function App() {
 
       <main className="scene">
         <header className="greeting">
-          <p className="eyebrow">Адвент только для тебя</p>
+          <p className="eyebrow">Новогодний календарь</p>
           <h1>
             Дашуля,
             <br />
             зайка моя
           </h1>
-          <p className="lead">
-            С 26 по 31 декабря каждый вечер будет открываться одна дверца. Внутри — загадка,
-            пожелание и чуть-чуть моей любви. Сами подарки я спрятал, а где их искать, скажу тебе сам.
-          </p>
-          <p>
-            Любимая, этот календарь я собрал не ради коробочек. Мне хотелось, чтобы у тебя была
-            маленькая причина улыбнуться шесть вечеров подряд — даже если за окном обычный
-            декабрь, а в голове список дел.
-          </p>
-          <p>
-            Ты у меня и нежная, и смешная, и очень домашняя. Особенно когда рядом рыжий сторож,
-            красные зонтики или просто гирлянда над плечом. Я это всё помню. И очень тебя люблю.
-          </p>
-          <p className="joke">
-            Если вдруг покажется, что я слишком старался, знай: календарь тоже волнуется. Он
-            впервые выступает перед такой красивой зрительницей.
-          </p>
+          <p className="lead">С 26 по 31 декабря каждый вечер открывается одна дверца. Внутри загадка и пожелание.</p>
           <p className="today-note" id="todayNote">
             {note}
           </p>
         </header>
 
-        <section className="gift-stage" aria-label="Шесть новогодних подарков">
-          <Dogs mood={mood} burst={burst} />
-          <div className="calendar-head">
-            <h2>Шесть дверец</h2>
-            <p>Закрытую дверцу рано открывать. Ту, что уже пришла, можно открывать снова — загадка никуда не денется.</p>
-          </div>
-          <div className="calendar" id="calendar" role="list">
-            {DAYS.map((day) => (
-              <GiftDoor
-                key={day.date}
-                day={day}
-                state={dayState(day, today, opened)}
-                onOpen={openDoor}
-              />
-            ))}
-          </div>
-        </section>
+        <div className="stage-wrap">
+          <Trees />
+          <section className="gift-stage" aria-label="Шесть новогодних подарков">
+            <Dogs mood={mood} burst={burst} />
+            <div className="calendar-head">
+              <h2>Шесть дверец</h2>
+              <p>Ту, что уже пришла, можно открыть снова.</p>
+            </div>
+            <div className="calendar" id="calendar" role="list">
+              {DAYS.map((day) => (
+                <GiftDoor
+                  key={day.date}
+                  day={day}
+                  state={dayState(day, today, opened)}
+                  onOpen={openDoor}
+                />
+              ))}
+            </div>
+          </section>
+        </div>
 
         {activeDay ? <OpenedGift day={activeDay} onClose={() => setActiveDay(null)} /> : null}
 

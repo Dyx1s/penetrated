@@ -147,8 +147,14 @@ footer p {
   background: rgba(13, 51, 40, 0.72);
 }
 
+.stage-wrap {
+  position: relative;
+  padding: 84px 78px 0;
+}
+
 .gift-stage {
   position: relative;
+  z-index: 2;
   padding: 28px 18px 36px;
   border: 1px solid rgba(226, 182, 87, 0.28);
   border-radius: 28px;
@@ -157,6 +163,42 @@ footer p {
     linear-gradient(180deg, rgba(22, 74, 56, 0.92), rgba(8, 32, 24, 0.94));
   box-shadow: var(--shadow);
   overflow: hidden;
+}
+
+.trees {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.tree {
+  position: absolute;
+  display: block;
+  filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.28));
+}
+
+.tree-left {
+  left: 0;
+  bottom: 12px;
+  width: 74px;
+  height: auto;
+}
+
+.tree-right {
+  right: 0;
+  bottom: 28px;
+  width: 78px;
+  height: auto;
+}
+
+.tree-corner {
+  left: 50%;
+  top: 0;
+  width: 48px;
+  height: auto;
+  margin-left: -24px;
+  opacity: 0.95;
 }
 
 .calendar-head {
@@ -406,6 +448,7 @@ footer p {
   border: 1px solid rgba(226, 182, 87, 0.35);
   background: linear-gradient(180deg, #123f30, #0b2a21);
   box-shadow: var(--shadow);
+  overflow: visible;
 }
 
 .close {
@@ -435,23 +478,20 @@ footer p {
   font-size: clamp(2rem, 4vw, 2.8rem);
 }
 
-.gift-photos {
-  display: grid;
-  gap: 16px;
-  margin-bottom: 18px;
+.gift-photo {
+  margin: 0 0 18px;
+  padding: 0;
+  overflow: visible;
 }
 
-.gift-photos img {
+.gift-photo img {
   display: block;
-  width: auto;
+  width: 100%;
   max-width: 100%;
   height: auto;
-  max-height: min(68vh, 640px);
-  margin: 0 auto;
+  margin: 0;
   object-fit: contain;
-  object-position: center;
   background: #04100c;
-  border-radius: 12px;
 }
 
 .opened-riddle {
@@ -637,6 +677,11 @@ footer p:first-child {
   .dog { width: 58px !important; }
   .present, .door { min-height: 200px; }
   .present { height: 200px; }
+  .stage-wrap { padding: 96px 0 0; }
+  .gift-stage { padding: 28px 14px 32px; }
+  .tree-left { width: 52px; left: 8px; top: 0; bottom: auto; }
+  .tree-right { width: 56px; right: 8px; top: 0; bottom: auto; }
+  .tree-corner { width: 44px; margin-left: -22px; top: 4px; }
 }
 
 @media (max-width: 520px) {
@@ -644,4 +689,5 @@ footer p:first-child {
   h1 { font-size: 2.7rem; }
   .opened-gift { padding: 24px 16px 20px; }
   .opened-riddle { font-size: 1.25rem; }
+  .greeting { margin-bottom: 18px; }
 }
