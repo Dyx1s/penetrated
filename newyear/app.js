@@ -135,10 +135,20 @@
             ? "открыть снова"
             : "можно открыть";
       btn.innerHTML = `
-        <span class="num">${day.label.slice(0, 2)}</span>
-        <span class="when">${day.label}</span>
-        <span class="state">${stateText}</span>
-        ${state === "opened" ? '<span class="ribbon">открыто</span>' : ""}
+        <span class="present">
+          <span class="bow" aria-hidden="true"><span class="knot"></span></span>
+          <span class="lid" aria-hidden="true"></span>
+          <span class="wrap">
+            <span class="ribbon-v" aria-hidden="true"></span>
+            <span class="ribbon-h" aria-hidden="true"></span>
+            <span class="tag">
+              <span class="num">${day.label.slice(0, 2)}</span>
+              <span class="when">${day.label}</span>
+              <span class="state">${stateText}</span>
+            </span>
+          </span>
+          ${state === "opened" ? '<span class="opened-seal">открыто</span>' : ""}
+        </span>
       `;
       btn.addEventListener("click", () => onDoorClick(day, dayState(day, effectiveToday(), openedSet())));
       calendar.appendChild(btn);
@@ -195,12 +205,12 @@
   function startSnow() {
     const canvas = document.getElementById("snow");
     const ctx = canvas.getContext("2d");
-    const flakes = Array.from({ length: 70 }, () => ({
+    const flakes = Array.from({ length: 220 }, () => ({
       x: Math.random(),
       y: Math.random(),
-      r: 0.8 + Math.random() * 2.2,
-      s: 0.3 + Math.random() * 0.8,
-      a: 0.25 + Math.random() * 0.55,
+      r: 1.4 + Math.random() * 3.6,
+      s: 0.45 + Math.random() * 1.15,
+      a: 0.55 + Math.random() * 0.45,
     }));
 
     function resize() {
@@ -211,16 +221,19 @@
     function tick() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       flakes.forEach((flake) => {
-        flake.y += flake.s / canvas.height * 8;
-        flake.x += Math.sin(flake.y * 12) * 0.0008;
+        flake.y += flake.s / canvas.height * 10;
+        flake.x += Math.sin(flake.y * 14) * 0.0012;
         if (flake.y > 1.05) {
           flake.y = -0.05;
           flake.x = Math.random();
         }
         ctx.beginPath();
         ctx.fillStyle = `rgba(255,255,255,${flake.a})`;
+        ctx.shadowColor = "rgba(255,255,255,0.65)";
+        ctx.shadowBlur = 6;
         ctx.arc(flake.x * canvas.width, flake.y * canvas.height, flake.r, 0, Math.PI * 2);
         ctx.fill();
+        ctx.shadowBlur = 0;
       });
       requestAnimationFrame(tick);
     }
