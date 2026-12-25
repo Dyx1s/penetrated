@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { DOGS } from "../data.js";
-import CartoonDog from "./CartoonDog.jsx";
+import CrewDog from "./CrewDog.jsx";
 
 function clamp(value, min, max) {
   return Math.min(max, Math.max(min, value));
@@ -182,9 +182,13 @@ export default function Dogs({ mood, burst }) {
         if (Math.abs(dog.tx - dog.x) > 1) dog.facing = dog.tx >= dog.x ? 1 : -1;
 
         if (node) {
-          const bounce = Math.sin(performance.now() / 120 + index) * (reduce ? 0 : 2);
+          const moving = Math.hypot(dog.tx - dog.x, dog.ty - dog.y) > 8 && dog.hop === 0;
+          const bounce = Math.sin(performance.now() / 120 + index) * (reduce ? 0 : moving ? 2.4 : 1.2);
           const hop = dog.hop > 0 ? -Math.sin((dog.hop / 18) * Math.PI) * 16 : 0;
           node.style.transform = `translate(${dog.x}px, ${dog.y + bounce + hop}px) scaleX(${dog.facing})`;
+          node.classList.toggle("is-walking", moving && !reduce);
+          node.classList.toggle("is-idle", !moving && dog.hop === 0);
+          node.classList.toggle("is-petted", dog.hop > 0);
         }
       });
       frame = requestAnimationFrame(tick);
@@ -248,7 +252,7 @@ export default function Dogs({ mood, burst }) {
         <button
           key={dog.id}
           type="button"
-          className={`dog dog-${dog.kind}`}
+          className={`dog dog-${dog.kind} is-idle`}
           style={{ width: dog.size }}
           aria-label={dog.label}
           data-dog={dog.id}
@@ -257,7 +261,7 @@ export default function Dogs({ mood, burst }) {
           }}
           onClick={(event) => pet(index, event)}
         >
-          <CartoonDog index={index} />
+          <CrewDog index={index} />
         </button>
       ))}
       {hearts.map((heart) => (

@@ -64,9 +64,9 @@ export const DAYS = [
 ];
 
 export const DOGS = [
-  { id: "white-pom", kind: "whitePom", label: "белый шпиц", size: 108 },
-  { id: "orange-pom", kind: "orangePom", label: "рыжий шпиц", size: 112 },
-  { id: "corgi", kind: "corgi", label: "корги", size: 124 },
-  { id: "tan-dog", kind: "tanDog", label: "маленький рыжий пёс", size: 100 },
-  { id: "spaniel", kind: "spaniel", label: "спаниель", size: 120 },
+  { id: "white-pom", kind: "whitePom", label: "белый шпиц", size: 118 },
+  { id: "orange-pom", kind: "orangePom", label: "рыжий померанский шпиц", size: 118 },
+  { id: "corgi", kind: "corgi", label: "мраморный корги", size: 136 },
+  { id: "tan-dog", kind: "tanDog", label: "маленький рыжий пёс", size: 104 },
+  { id: "spaniel", kind: "spaniel", label: "рыжий спаниель", size: 128 },
 ];

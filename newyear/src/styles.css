@@ -616,6 +616,7 @@ footer p:first-child {
 }
 
 .dog svg,
+.crew-dog,
 .cartoon-dog {
   display: block;
   width: 100%;
@@ -623,51 +624,110 @@ footer p:first-child {
   overflow: visible;
 }
 
-.cartoon-dog .dog-leg,
+.crew-dog .dog-leg,
 .dog-leg {
   transform-box: fill-box;
-  transform-origin: center top;
-  animation: step 0.36s ease-in-out infinite alternate;
+  transform-origin: 50% 8%;
 }
 
-.cartoon-dog .front-leg,
-.cartoon-dog .near-front-leg,
-.dog-leg.right { animation-delay: 0.18s; }
-
-.cartoon-dog .dog-tail,
+.crew-dog .dog-tail,
 .dog-tail {
   transform-box: fill-box;
-  transform-origin: right center;
-  animation: wag 0.5s ease-in-out infinite alternate;
+  transform-origin: 88% 55%;
+  animation: wag 0.7s ease-in-out infinite alternate;
 }
 
-.cartoon-dog .dog-head {
+.crew-dog .dog-head,
+.dog-head {
   transform-box: fill-box;
-  transform-origin: 30% 80%;
-  animation: nod 1.6s ease-in-out infinite alternate;
+  transform-origin: 28% 78%;
 }
 
-.dog:hover .cartoon-dog .dog-tail,
-.dog:focus-visible .cartoon-dog .dog-tail {
-  animation-duration: 0.22s;
+.crew-dog .dog-body {
+  transform-box: fill-box;
+  transform-origin: center bottom;
 }
+
+.crew-dog .dog-ear {
+  transform-box: fill-box;
+  transform-origin: 50% 12%;
+}
+
+.crew-dog .dog-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 5.2s ease-in-out infinite;
+}
+
+.crew-dog .right-ear { animation-delay: 0.4s; }
+
+.dog.is-idle .dog-body { animation: breathe 2.6s ease-in-out infinite; }
+.dog.is-idle .dog-head { animation: nod 2.8s ease-in-out infinite alternate; }
+.dog.is-idle .dog-ear { animation: ear-twitch 4.6s ease-in-out infinite; }
+.dog.is-idle .dog-tail { animation-duration: 0.85s; }
+
+.dog.is-walking .dog-body { animation: trot 0.36s ease-in-out infinite alternate; }
+.dog.is-walking .dog-head { animation: nod 0.36s ease-in-out infinite alternate; }
+.dog.is-walking .near-front-leg,
+.dog.is-walking .back-leg { animation: stride 0.36s ease-in-out infinite; }
+.dog.is-walking .front-leg,
+.dog.is-walking .near-back-leg { animation: stride 0.36s ease-in-out infinite reverse; }
+.dog.is-walking .dog-tail { animation-duration: 0.32s; }
+
+.dog.is-petted .dog-tail,
+.dog:hover .dog-tail,
+.dog:focus-visible .dog-tail { animation-duration: 0.2s; }
+
+.dog.is-petted .dog-head { animation: perk 0.45s ease-in-out infinite alternate; }
+.dog.is-petted .dog-ear { animation: perk-ear 0.4s ease-in-out infinite alternate; }
 
 .mood-celebrate .dog { animation: happy 0.45s ease-in-out infinite alternate; }
 .mood-sulk .dog { filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.35)) saturate(0.85); }
 
-@keyframes step {
-  from { transform: translateY(0); }
-  to { transform: translateY(-3px); }
+@keyframes stride {
+  0%, 100% { transform: rotate(-16deg) translateY(0); }
+  50% { transform: rotate(18deg) translateY(-2px); }
 }
 
 @keyframes wag {
-  from { transform: rotate(-8deg); }
-  to { transform: rotate(12deg); }
+  from { transform: rotate(-10deg); }
+  to { transform: rotate(16deg); }
 }
 
 @keyframes nod {
   from { transform: rotate(-3deg); }
-  to { transform: rotate(4deg); }
+  to { transform: rotate(5deg); }
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.035) translateY(-1px); }
+}
+
+@keyframes trot {
+  from { transform: translateY(0); }
+  to { transform: translateY(-3px); }
+}
+
+@keyframes blink {
+  0%, 90%, 100% { transform: scaleY(1); }
+  94% { transform: scaleY(0.08); }
+}
+
+@keyframes ear-twitch {
+  0%, 82%, 100% { transform: rotate(0deg); }
+  88% { transform: rotate(-8deg); }
+  94% { transform: rotate(5deg); }
+}
+
+@keyframes perk {
+  from { transform: rotate(-6deg) translateY(0); }
+  to { transform: rotate(4deg) translateY(-2px); }
+}
+
+@keyframes perk-ear {
+  from { transform: rotate(-10deg); }
+  to { transform: rotate(6deg); }
 }
 
 @keyframes happy {
@@ -690,7 +750,7 @@ footer p:first-child {
 
 @media (prefers-reduced-motion: reduce) {
   .greeting, .gift-stage, .opened-gift, footer,
-  .night-lights, .door.openable .present, .dog-leg, .dog-tail, .dog-head, .mood-celebrate .dog {
+  .night-lights, .door.openable .present, .dog-leg, .dog-tail, .dog-head, .dog-body, .dog-ear, .dog-eye, .mood-celebrate .dog {
     animation: none;
   }
 }
