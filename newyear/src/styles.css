@@ -446,8 +446,10 @@ footer p {
   width: auto;
   max-width: 100%;
   height: auto;
+  max-height: min(68vh, 640px);
   margin: 0 auto;
   object-fit: contain;
+  object-position: center;
   background: #04100c;
   border-radius: 12px;
 }

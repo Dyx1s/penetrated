@@ -29,7 +29,7 @@ export default function App() {
   useEffect(() => {
     if (!activeDay) return undefined;
     const node = document.getElementById("opened-gift");
-    node?.scrollIntoView({ behavior: "smooth", block: "start" });
+    node?.scrollIntoView({ behavior: "smooth", block: "nearest" });
     return undefined;
   }, [activeDay]);
 

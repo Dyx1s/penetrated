@@ -5,7 +5,12 @@ export default function OpenedGift({ day, onClose }) {
 
   useEffect(() => {
     setStage("opening");
-    const timer = window.setTimeout(() => setStage("open"), 900);
+    const timer = window.setTimeout(() => {
+      setStage("open");
+      window.requestAnimationFrame(() => {
+        document.querySelector(".gift-photos img")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    }, 900);
     return () => window.clearTimeout(timer);
   }, [day]);
 
